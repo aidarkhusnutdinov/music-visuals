@@ -30,8 +30,11 @@ player.addEventListener("close", () => media.replaceChildren());
 
 const palettes = [
   { id: "very-peri", name: "Very Peri" },
+  { id: "original", name: "Original" },
   { id: "mauve", name: "Mauve" },
+  { id: "petrol-coral", name: "Petrol & Coral" },
   { id: "blue-hour", name: "Blue Hour" },
+  { id: "oxblood-lime", name: "Oxblood & Lime" },
 ];
 const paletteButton = document.querySelector(".palette-switch");
 const paletteName = paletteButton.querySelector("span");
