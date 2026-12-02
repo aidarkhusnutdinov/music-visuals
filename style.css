@@ -89,13 +89,19 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
 .work-copy p { margin-top: 1rem; max-width: 31ch; font-size: 1.075rem; line-height: 1.5; color: var(--muted); }
 .work figcaption > span:nth-child(2), .work figcaption p { color: var(--muted); }
 .ayaz { aspect-ratio: 16 / 9; }
-.vertical { grid-template-columns: minmax(0, 1.75fr) minmax(0, .75fr); }
+.vertical, .interactive { grid-template-columns: minmax(0, 1.75fr) minmax(0, .75fr); }
 .vertical figure { grid-column: 1; grid-row: 1; width: min(100%, 520px); margin-inline: auto; }
-.vertical .work-copy { grid-column: 2; grid-row: 1; }
+.vertical .work-copy, .interactive .work-copy { grid-column: 2; grid-row: 1; }
 .portrait { aspect-ratio: 1.08; background: var(--portrait-matte); }
 .portrait img { object-fit: contain; }
 .stage-gallery { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: clamp(.75rem, 2vw, 1.5rem); }
 .stage-wide, .stage-tall { height: clamp(155px, 22vw, 375px); }
+.interactive { scroll-margin-top: 1rem; }
+.interactive-gallery { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2vw, 1.5rem); }
+.interactive-preview { aspect-ratio: 16 / 9; }
+.interactive-gallery figcaption { display: block; }
+.interactive-gallery .project-type > span { margin-inline: .15em; }
+.interactive-gallery figcaption p { margin-top: .55rem; }
 
 .contact { background: var(--accent); color: var(--on-accent); }
 .contact-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.3rem, 5vw, 5rem); align-items: end; padding-block: clamp(3rem, 7vw, 7rem); }
@@ -122,6 +128,9 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
   .hero { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero h1 { font-size: clamp(3rem, 11vw, 6rem); }
   .hero-poster { aspect-ratio: 1.64; }
+  .interactive { grid-template-columns: 1fr; }
+  .interactive .work-copy, .interactive-gallery { grid-column: auto; grid-row: auto; }
+  .interactive .desktop-break { display: none; }
 }
 
 @media (max-width: 600px) {
@@ -140,6 +149,7 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
   .work-copy p { max-width: 40ch; margin-top: .65rem; }
   .stage-gallery { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
   .stage-gallery .play { min-width: 38px; min-height: 38px; bottom: 7px; right: 7px; }
+  .interactive-gallery { grid-template-columns: 1fr; gap: 1.75rem; }
   .contact-inner { grid-template-columns: 1fr; }
 }
 
