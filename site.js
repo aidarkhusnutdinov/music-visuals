@@ -20,7 +20,7 @@ for (const preview of document.querySelectorAll("[data-video]")) {
     frame.title = playerTitle.textContent;
     playerSource.href = preview.href;
     playerSource.textContent = isVimeo ? "Open on Vimeo" : "Open on YouTube";
-    player.classList.toggle("is-portrait", isVimeo);
+    player.classList.toggle("is-portrait", preview.hasAttribute("data-portrait"));
     media.replaceChildren(frame);
     player.showModal();
   });
