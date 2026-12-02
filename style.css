@@ -7,52 +7,6 @@
 }
 
 :root {
-  --paper: #eeedf4;
-  --ink: #1c192c;
-  --dark: #191727;
-  --white: #f5f2fb;
-  --muted: #c3bdd5;
-  --accent: #6667ab;
-  --on-accent: #fffdfd;
-  --accent-ink: #514f93;
-  --paper-rule: #b6b1c7;
-  --dark-rule: #484359;
-  --portrait-matte: #b8b2cc;
-  --gutter: clamp(20px, 5vw, 82px);
-  color: var(--ink);
-  background: var(--paper);
-  font-family: "Space Grotesk", Arial, sans-serif;
-  scroll-behavior: smooth;
-}
-
-:root[data-palette="mauve"] {
-  --paper: #f2e9e9;
-  --ink: #2b1d2c;
-  --dark: #241a2a;
-  --white: #fcf1f5;
-  --muted: #d3bdcd;
-  --accent: #7760a1;
-  --accent-ink: #62417e;
-  --paper-rule: #c9b3c1;
-  --dark-rule: #534056;
-  --portrait-matte: #cfb8c5;
-}
-
-:root[data-palette="blue-hour"] {
-  --paper: #e5ebf5;
-  --ink: #181c30;
-  --dark: #10182b;
-  --white: #eef3ff;
-  --muted: #c0cbe2;
-  --accent: #a4a9ee;
-  --on-accent: #181c30;
-  --accent-ink: #393d83;
-  --paper-rule: #a7b3cd;
-  --dark-rule: #384663;
-  --portrait-matte: #a4b3ce;
-}
-
-:root[data-palette="original"] {
   --paper: #e9e9df;
   --ink: #181914;
   --dark: #171815;
@@ -64,34 +18,11 @@
   --paper-rule: #b1b2a7;
   --dark-rule: #4a4b41;
   --portrait-matte: #c9cabb;
-}
-
-:root[data-palette="petrol-coral"] {
-  --paper: #d8ede7;
-  --ink: #122e31;
-  --dark: #0c3638;
-  --white: #ecfaf3;
-  --muted: #b7d7d0;
-  --accent: #ff977e;
-  --on-accent: #252021;
-  --accent-ink: #8e3532;
-  --paper-rule: #91b6af;
-  --dark-rule: #397070;
-  --portrait-matte: #83b3ac;
-}
-
-:root[data-palette="oxblood-lime"] {
-  --paper: #f4e3bf;
-  --ink: #351927;
-  --dark: #3e1428;
-  --white: #fff1d2;
-  --muted: #e3c8ca;
-  --accent: #d9ef73;
-  --on-accent: #351927;
-  --accent-ink: #72283e;
-  --paper-rule: #b99d85;
-  --dark-rule: #794258;
-  --portrait-matte: #be8d9d;
+  --gutter: clamp(20px, 5vw, 82px);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  scroll-behavior: smooth;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -171,17 +102,6 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
 .contact h2 { font-size: clamp(3.6rem, 8.5vw, 9.3rem); font-weight: 700; line-height: .85; letter-spacing: -.072em; }
 .contact p { max-width: 30ch; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.4; margin-bottom: 1rem; }
 .contact a { font-size: clamp(1.1rem, 2.4vw, 2.4rem); font-weight: 700; overflow-wrap: anywhere; }
-
-.palette-control { display: flex; justify-content: flex-end; padding-block: 0 1.15rem; }
-.palette-switch {
-  border: 1px solid currentColor;
-  background: transparent;
-  color: inherit;
-  padding: .5rem .75rem;
-  font-size: .85rem;
-  cursor: pointer;
-}
-.palette-switch:hover { background: var(--on-accent); color: var(--accent); }
 
 .player { width: min(960px, calc(100% - 24px)); max-height: calc(100% - 24px); margin: auto; padding: clamp(.75rem, 2vw, 1.4rem); border: 1px solid var(--dark-rule); background: var(--dark); color: var(--white); }
 .player.is-portrait { width: min(460px, calc(100% - 24px)); }
