@@ -9,19 +9,27 @@ for (const preview of document.querySelectorAll("[data-video]")) {
 
     event.preventDefault();
     const source = new URL(preview.href);
+    const isLocal = preview.dataset.video === "local";
     const isVimeo = preview.dataset.video === "vimeo";
-    const frame = document.createElement("iframe");
-    frame.src = isVimeo
-      ? `https://player.vimeo.com/video${source.pathname}?autoplay=1`
-      : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(source.searchParams.get("v"))}?autoplay=1`;
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
+    const video = document.createElement(isLocal ? "video" : "iframe");
+    if (isLocal) {
+      video.src = preview.href;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+    } else {
+      video.src = isVimeo
+        ? `https://player.vimeo.com/video${source.pathname}?autoplay=1`
+        : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(source.searchParams.get("v"))}?autoplay=1`;
+      video.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      video.allowFullscreen = true;
+    }
     playerTitle.replaceChildren(...preview.closest("figure").querySelector("figcaption > span").cloneNode(true).childNodes);
-    frame.title = playerTitle.textContent;
+    video.title = playerTitle.textContent;
     playerSource.href = preview.href;
-    playerSource.textContent = isVimeo ? "Open on Vimeo" : "Open on YouTube";
+    playerSource.textContent = isLocal ? "Open MP4" : isVimeo ? "Open on Vimeo" : "Open on YouTube";
     player.classList.toggle("is-portrait", preview.hasAttribute("data-portrait"));
-    media.replaceChildren(frame);
+    media.replaceChildren(video);
     player.showModal();
   });
 }
