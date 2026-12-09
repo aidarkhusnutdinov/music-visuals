@@ -93,7 +93,7 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
 .work .section-title { margin-bottom: clamp(.85rem, 1.8vw, 1.4rem); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
 .work-row { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.75fr); gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(1.9rem, 4.5vw, 4.5rem); align-items: center; border-top: 1px solid var(--dark-rule); }
 .work-row:first-of-type { padding-block-start: clamp(1.25rem, 2.5vw, 2.25rem); }
-.work-copy h3 { font-size: clamp(2rem, 4.2vw, 4.3rem); line-height: .96; letter-spacing: -.05em; }
+.work-copy h3 { font-size: clamp(2rem, 4.2vw, 4.3rem); line-height: .96; letter-spacing: -.02em; }
 .work-copy p { margin-top: 1rem; max-width: 31ch; font-size: 1.075rem; line-height: 1.5; color: var(--muted); }
 .work figcaption > span:nth-child(2), .work figcaption p { color: var(--muted); }
 .ayaz { aspect-ratio: 16 / 9; }
