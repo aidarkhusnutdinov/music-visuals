@@ -96,12 +96,10 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
 .work-copy p { margin-top: 1rem; max-width: 31ch; font-size: 1.075rem; line-height: 1.5; color: var(--muted); }
 .work figcaption > span:nth-child(2), .work figcaption p { color: var(--muted); }
 .ayaz { aspect-ratio: 16 / 9; }
-.interactive { grid-template-columns: minmax(0, 1.75fr) minmax(0, .75fr); }
-.interactive .work-copy { grid-column: 2; grid-row: 1; }
 .stage-gallery { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: clamp(.75rem, 2vw, 1.5rem); }
 .stage-wide, .stage-tall { height: clamp(155px, 22vw, 375px); }
 .interactive { scroll-margin-top: 1rem; }
-.interactive-gallery { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2vw, 1.5rem); }
+.interactive-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2vw, 1.5rem); }
 .interactive-preview { aspect-ratio: 16 / 9; }
 .interactive-gallery figcaption { display: block; }
 .interactive-gallery .project-type > span { margin-inline: .15em; }
@@ -140,7 +138,6 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
   .hero-figure { width: 100%; }
   .hero-poster { aspect-ratio: 1.12; }
   .interactive { grid-template-columns: 1fr; }
-  .interactive .work-copy, .interactive-gallery { grid-column: auto; grid-row: auto; }
   .interactive .desktop-break { display: none; }
 }
 
