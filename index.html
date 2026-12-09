@@ -13,8 +13,8 @@
   <title>Syncomania | Visuals for music</title>
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4e27f240">
-  <script src="site.js?v=cc2b2824" defer></script>
+  <link rel="stylesheet" href="style.css?v=40d32d65">
+  <script src="site.js?v=e590a7df" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -138,7 +138,16 @@
       <h2>Let’s talk<br>visuals<span>.</span></h2>
       <div>
         <p>Planning a release, a live show or an interactive project? Send us a track or tell us what you’re working on. We can help you find a visual direction and bring it to life.</p>
-        <a href="mailto:hello@edcreativecoder.com">hello@edcreativecoder.com</a>
+        <div class="contact-address">
+          <a href="mailto:hello@edcreativecoder.com">hello@edcreativecoder.com</a>
+          <button class="copy-email" type="button" aria-label="Copy email address" title="Copy email address" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="12" rx="2"/>
+              <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+            </svg>
+          </button>
+        </div>
+        <div class="copy-email-status" role="status"></div>
       </div>
     </div>
   </footer>

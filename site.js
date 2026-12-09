@@ -35,3 +35,17 @@ for (const preview of document.querySelectorAll("[data-video]")) {
 }
 
 player.addEventListener("close", () => media.replaceChildren());
+
+const copyEmail = document.querySelector(".copy-email");
+const emailAddress = document.querySelector(".contact-address a");
+const copyStatus = document.querySelector(".copy-email-status");
+
+copyEmail.hidden = false;
+copyEmail.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(emailAddress.textContent.trim());
+    copyStatus.textContent = "Email address copied.";
+  } catch {
+    copyStatus.textContent = "Couldn’t copy the address. You can select and copy it manually.";
+  }
+});
