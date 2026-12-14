@@ -1,3 +1,23 @@
+// Place the hero services like clips on a timeline, differently on each page load.
+// Widths are stored in em and capped at 100%, so clips stay inside the column at any screen size.
+const clips = [...document.querySelectorAll(".hero-offer li")].map((item) => ({
+  item,
+  stretch: 1 + Math.random() * .5,
+  shift: Math.random(),
+}));
+
+function placeClips() {
+  for (const { item, stretch, shift } of clips) {
+    item.style.setProperty("--width", "max-content");
+    const textWidth = item.getBoundingClientRect().width / parseFloat(getComputedStyle(item).fontSize);
+    item.style.setProperty("--width", `min(${(textWidth * stretch).toFixed(3)}em, 100%)`);
+    item.style.setProperty("--shift", shift.toFixed(3));
+  }
+}
+
+placeClips();
+document.fonts.ready.then(placeClips);
+
 const player = document.querySelector(".player");
 const media = player.querySelector(".player-media");
 const playerTitle = player.querySelector("#player-title");
