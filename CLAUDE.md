@@ -17,7 +17,7 @@ Syncomania is the music-visuals studio of Ed Krasilnikov and Aidar Khusnutdinov.
 
 ## Design and content decisions
 
-- The hero leads with **Visuals for music.**, the orange dot, and four services on separate lines. The studio name is visible in the header. Keep the desktop biography between the service list and the actions in visual weight.
+- The hero leads with **Visuals for music.**, the orange dot, and four services on separate lines. Each service is a left-aligned orange label as wide as its text, and the labels appear one by one from top to bottom on page load. The studio name is visible in the header. Keep the desktop biography between the service list and the actions in visual weight.
 - On desktop, keep the 9:16 Vimeo reel, its caption, and the hero contact button visible together on a typical first screen. The header stays visible while scrolling. The additional hero **Get in touch** button appears on desktop only.
 - Keep **Selected work** smaller than the category headings. Work descriptions sit to the left of the media on desktop and above it on mobile.
 - The featured reel is [Vimeo 1253225891](https://vimeo.com/1253225891). The cover with the apartment building is `assets/demoreel-cover-vimeo.webp`, used in both the hero and the Open Graph image. The public contact is `eduard@edcreativecoder.com`.

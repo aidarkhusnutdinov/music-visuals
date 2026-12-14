@@ -59,8 +59,13 @@ button { font: inherit; }
 .hero h1 { font-size: clamp(2.5rem, 5.2vw, 5.25rem); line-height: .96; letter-spacing: -.07em; font-weight: 700; }
 .hero h1 span { color: var(--accent); }
 .credit { color: var(--accent-ink); }
-.hero-offer { margin: 1.15rem 0 0; padding-inline-start: 1.25em; font-size: clamp(1.05rem, 1.45vw, 1.3rem); font-weight: 700; line-height: 1.4; }
-.hero-offer li + li { margin-top: .15em; }
+.hero-offer { margin: 1.15rem 0 0; padding: 0; list-style: none; font-size: clamp(1rem, 1.45vw, 1.3rem); font-weight: 700; line-height: 1.2; }
+.hero-offer li { width: fit-content; padding: .4em .65em; background: var(--accent); color: var(--on-accent); }
+.hero-offer li + li { margin-top: 3px; }
+.hero-offer li:nth-child(1) { --i: 0; }
+.hero-offer li:nth-child(2) { --i: 1; }
+.hero-offer li:nth-child(3) { --i: 2; }
+.hero-offer li:nth-child(4) { --i: 3; }
 .hero-bio { max-width: 58ch; margin-top: 1.25rem; font-size: clamp(.9rem, 1.05vw, 1rem); line-height: 1.5; scroll-margin-top: 1rem; }
 .hero-bio p + p { margin-top: .7rem; }
 .text-link { display: inline-block; font-weight: 700; text-decoration-thickness: 1px; }
@@ -128,7 +133,7 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
 
 @media (width > 820px) {
   .hero { --hero-bottom: clamp(.75rem, 2.25svh, 1.25rem); align-items: center; padding-block-end: var(--hero-bottom); }
-  .hero-bio { font-size: clamp(.9rem, min(1.3vw, 2.5svh), 1.125rem); }
+  .hero-bio { margin-top: 1rem; font-size: clamp(.85rem, min(1.15vw, 2.1svh), 1.05rem); line-height: 1.45; }
   .hero-actions { margin-top: 1rem; }
   .hero-figure {
     align-self: start;
@@ -154,6 +159,7 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
   .header nav { gap: clamp(.45rem, 2.3vw, .9rem); }
   .header nav a { font-size: .84rem; }
   .nav-contact { padding: .65em .55em; }
+  .hero-offer { font-size: .95rem; }
   .hero-actions { margin-top: .85rem; }
   .hero-play { min-height: 42px; right: 8px; bottom: 8px; }
   .work-row { grid-template-columns: 1fr; }
@@ -162,6 +168,15 @@ figcaption p { flex-basis: 100%; max-width: 68ch; margin-top: .2rem; font-size: 
   .stage-gallery { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
   .stage-gallery .play { min-width: 38px; min-height: 38px; bottom: 7px; right: 7px; }
   .interactive-gallery { grid-template-columns: 1fr; gap: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-offer li { animation: clip-in .5s cubic-bezier(.2, .7, .2, 1) calc(.2s + var(--i) * .22s) backwards; }
+}
+
+@keyframes clip-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
